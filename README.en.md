@@ -50,7 +50,7 @@
 LinkSpeed can update its test server list remotely from GitHub without republishing the extension.
 
 1. Host your `servers.json` file in a GitHub repository.
-2. Copy the **Raw** URL (e.g., `https://raw.githubusercontent.com/YOUR_USERNAME/linkspeed/main/servers.json`).
+2. Copy the **Raw** URL (e.g., `https://raw.githubusercontent.com/amir2robo/linkspeed/main/servers.json`).
 3. Open the **Settings** tab in LinkSpeed, paste the URL, and click **Fetch & Update Servers**.
 
 ### `servers.json` Schema

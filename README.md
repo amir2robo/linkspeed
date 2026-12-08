@@ -48,7 +48,7 @@
 برای اینکه بتوانید لیست سرورهای تست سرعت را بدون نیاز به آپدیت کد اکستنشن تغییر دهید:
 
 1. فایل `servers.json` را در مخزن گیت‌هاب خود قرار دهید.
-2. لینک **Raw** آن را کپی کنید (مثال: `https://raw.githubusercontent.com/YOUR_USERNAME/linkspeed/main/servers.json`).
+2. لینک **Raw** آن را کپی کنید (مثال: `https://raw.githubusercontent.com/amir2robo/linkspeed/main/servers.json`).
 3. در اکستنشن به تب **تنظیمات** بروید، آدرس را وارد کرده و روی **دریافت و بروزرسانی سرورها** کلیک کنید.
 
 ### ساختار فایل `servers.json`
