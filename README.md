@@ -1,57 +1,59 @@
+<div dir="rtl">
+
 <div align="center">
 
-# ⚡ LinkSpeed
+![LinkSpeed Icon](icons/icon128.png)
 
-**A lightweight, zero-dependency Chrome Extension for accurate internet speed testing via direct download links.**
+# ⚡ لینک‌اسپید (LinkSpeed)
 
-[فارسی (Persian README)](README.fa.md) · [Server Config](servers.json)
+**اکستنشن سبک، سریع و بدون وابستگی برای تست سرعت واقعی اینترنت با استفاده از لینک دانلود مستقیم**
 
-![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-38bdf8?style=flat-square)
-![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-10b981?style=flat-square)
-![Languages](https://img.shields.io/badge/UI-FA%20%7C%20EN-6366f1?style=flat-square)
+[English README](README.en.md) · [لیست سرورها (servers.json)](servers.json)
 
 </div>
 
 ---
 
-## ✨ Features
+## ✨ ویژگی‌ها
 
-- **Direct-Link Download Testing:** Measures real-world throughput using streaming `fetch()` (`ReadableStream`) with `AbortController` for clean, instant termination.
-- **Detailed Live Metrics:** Displays real-time speed (**Mbps** & **MB/s**), **Average Speed**, **Peak Speed**, **Latency (TTFB)**, **Downloaded Volume**, **Elapsed Time**, and a live **Canvas Speed Graph**.
-- **Bilingual UI (Persian & English):** Instant RTL/LTR switching between **فارسی** and **English**, persisted locally.
-- **Configurable Limits:** Set custom **Max Test Duration** (seconds) and **Max Download Size** (MB) to control bandwidth consumption.
-- **Remote GitHub Server Config (`servers.json`):** Fetch and update the server list directly from any GitHub Raw `servers.json` URL, with local caching and bundled offline fallback.
-- **Custom URL Mode:** Test any arbitrary direct download link on the fly.
-- **HTML Page Guard:** Automatically detects if a URL returns an HTML webpage instead of a binary download file.
-- **Local Test History:** Keeps your recent 15 results locally to compare servers side-by-side.
+- **تست سرعت واقعی با لینک دانلود:** اندازه‌گیری سرعت دانلود از طریق خواندن جریان داده (`ReadableStream`) همراه با توقف فوری و تمیز توسط `AbortController`.
+- **نمایش جزئیات کامل و لحظه‌ای:** نمایش سرعت لحظه‌ای (**Mbps** و **MB/s**)، **میانگین سرعت**، **حداکثر سرعت (Peak)**، **تأخیر اتصال (TTFB)**، **حجم مصرف‌شده**، **زمان سپری‌شده** و **نمودار زنده سرعت**.
+- **رابط کاربری دوزبانه (فارسی و انگلیسی):** تغییر آنی بین **فارسی (راست‌چین)** و **انگلیسی (چپ‌چین)** با ذخیره خودکار انتخاب کاربر.
+- **تنظیمات کنترل مصرف:** امکان تعیین **حداکثر زمان تست** (بر حسب ثانیه) و **حداکثر حجم دانلود** (بر حسب مگابایت) تا به محض رسیدن به هرکدام، تست متوقف شود.
+- **دریافت خودکار لیست سرورها از گیت‌هاب:** دریافت و بروزرسانی فایل `servers.json` از آدرس Raw در گیت‌هاب، همراه با کش محلی و فایل پیش‌فرض آفلاین.
+- **تست لینک دلخواه:** امکان وارد کردن هر لینک دانلود مستقیم دلخواه برای بررسی سرعت یک سرور خاص.
+- **تشخیص خودکار لینک‌های نامعتبر:** اگر لینکی به‌جای فایل دانلودی یک صفحه وب (HTML) برگرداند، اکستنشن خطای واضح نمایش می‌دهد.
+- **تاریخچه تست‌ها:** ذخیره ۱۵ تست اخیر به صورت محلی برای مقایسه عملکرد سرورهای ایران و خارج.
 
 ---
 
-## 📦 Installation (Developer Mode)
+## 📦 راهنمای نصب در کروم (یا Edge / Brave)
 
-1. Clone or download this repository:
+1. این مخزن را کلون یا دانلود کنید:
    ```bash
    git clone https://github.com/YOUR_USERNAME/linkspeed.git
    ```
-2. Open Chrome (or Edge / Brave) and navigate to:
+2. در مرورگر کروم وارد آدرس زیر شوید:
    ```text
    chrome://extensions
    ```
-3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the project folder.
-5. Pin **LinkSpeed** to your browser toolbar and click to start testing.
+3. گزینه **Developer mode** (حالت برنامه‌نویس) را در گوشه بالا فعال کنید.
+4. روی **Load unpacked** کلیک کرده و پوشه پروژه را انتخاب کنید.
+5. اکستنشن **LinkSpeed** را به نوار ابزار سنجاق (Pin) کنید و تست سرعت را شروع کنید.
 
 ---
 
-## ⚙️ Remote `servers.json` Configuration
+## ⚙️ تنظیم فایل `servers.json` در گیت‌هاب
 
-LinkSpeed can update its test server list remotely from GitHub without republishing the extension.
+برای اینکه بتوانید لیست سرورهای تست سرعت را بدون نیاز به آپدیت کد اکستنشن تغییر دهید:
 
-1. Host your `servers.json` file in a GitHub repository.
-2. Copy the **Raw** URL (e.g., `https://raw.githubusercontent.com/YOUR_USERNAME/linkspeed/main/servers.json`).
-3. Open the **Settings** tab in LinkSpeed, paste the URL, and click **Fetch & Update Servers**.
+1. فایل `servers.json` را در مخزن گیت‌هاب خود قرار دهید.
+2. لینک **Raw** آن را کپی کنید (مثال: `https://raw.githubusercontent.com/YOUR_USERNAME/linkspeed/main/servers.json`).
+3. در اکستنشن به تب **تنظیمات** بروید، آدرس را وارد کرده و روی **دریافت و بروزرسانی سرورها** کلیک کنید.
 
-### `servers.json` Schema
+### ساختار فایل `servers.json`
+
+<div dir="ltr">
 
 ```json
 {
@@ -59,53 +61,61 @@ LinkSpeed can update its test server list remotely from GitHub without republish
   "updated_at": "2026-12-08",
   "servers": [
     {
-      "id": "cloudflare-anycast-100",
-      "name": "Cloudflare (Global Anycast - 100 MB)",
-      "name_fa": "کلودفلر (جهانی انی‌کست - ۱۰۰ مگابایت)",
-      "region": "global",
-      "url": "https://speed.cloudflare.com/__down?bytes=100000000",
+      "id": "ir-soft98",
+      "name": "Iran - Soft98.ir (100 MB)",
+      "name_fa": "ایران - سافت۹۸ (۱۰۰ مگابایت)",
+      "region": "iran",
+      "url": "https://dl2.soft98.ir/soft/n/NET.Framework.4.x86-x64.rar",
       "file_size_mb": 100
     }
   ]
 }
 ```
 
-| Field | Required | Description |
+</div>
+
+| فیلد | الزامی | توضیحات |
 | :--- | :---: | :--- |
-| `id` | Yes | Unique server identifier |
-| `name` | Yes | Display name in English (also fallback for Persian) |
-| `name_fa` | No | Display name when Persian UI is active |
-| `region` | No | Grouping tag (`"iran"`, `"global"`, or custom) |
-| `url` | Yes | Direct binary download URL (must **not** be an HTML page) |
-| `file_size_mb` | No | Approximate file size in MB |
+| `id` | بله | شناسه یکتای سرور |
+| `name` | بله | نام سرور به انگلیسی (در صورت نبود `name_fa` در فارسی هم نمایش داده می‌شود) |
+| `name_fa` | خیر | نام سرور در حالت رابط کاربری فارسی |
+| `region` | خیر | دسته‌بندی سرور (`iran` یا `global`) |
+| `url` | بله | لینک دانلود مستقیم فایل (نباید آدرس صفحه وب HTML باشد) |
+| `file_size_mb` | خیر | حجم تقریبی فایل به مگابایت |
 
 ---
 
-## 🗂️ Project Structure
+## 🗂️ ساختار فایل‌های پروژه
+
+<div dir="ltr">
 
 ```text
 linkspeed-extension/
-├── manifest.json       # Chrome Extension Manifest V3 config
-├── popup.html          # Main popup markup
-├── popup.css           # Dark responsive RTL/LTR styling
-├── popup.js            # Streaming speed engine, chart, settings & sync
-├── i18n.js             # Persian & English localization dictionary
-├── servers.json        # Bundled fallback server list
-├── icons/              # Extension icons (16, 48, 128 px)
-├── README.md           # English documentation
-└── README.fa.md        # Persian documentation
+├── manifest.json       # تنظیمات Manifest V3 کروم
+├── popup.html          # ساختار رابط کاربری اکستنشن
+├── popup.css           # استایل مدرن تیره با پشتیبانی RTL و LTR
+├── popup.js            # موتور تست سرعت، نمودار زنده، تاریخچه و همگام‌سازی گیت‌هاب
+├── i18n.js             # دیکشنری ترجمه فارسی و انگلیسی
+├── servers.json        # لیست پیش‌فرض سرورها (پشتیبان آفلاین)
+├── icons/              # آیکون‌های اکستنشن در سایزهای 16، 48 و 128
+├── README.md           # مستندات انگلیسی
+└── README.fa.md        # مستندات فارسی
 ```
 
----
-
-## 🔒 Privacy & Permissions
-
-- **`storage`:** Stores your preferences, cached server list, and local test history on your device only.
-- **`host_permissions` (`<all_urls>`):** Required so the extension can stream test files from arbitrary download servers and fetch `servers.json` from GitHub without browser CORS restrictions.
-- **Zero telemetry:** No analytics, tracking scripts, or external servers beyond the download link you explicitly test.
+</div>
 
 ---
 
-## 📄 License
+## 🔒 حریم خصوصی و دسترسی‌ها
 
-MIT License — free to use, modify, and distribute.
+- **`storage`:** فقط برای ذخیره تنظیمات کاربر، کش لیست سرورها و تاریخچه محلی تست‌ها روی سیستم خودتان.
+- **`host_permissions` (`<all_urls>`):** صرفاً برای امکان دانلود مستقیم از سرورهای مختلف و دریافت `servers.json` از گیت‌هاب بدون محدودیت CORS مرورگر.
+- **بدون ردیابی:** هیچ اطلاعاتی به سرور ثالثی ارسال نمی‌شود.
+
+---
+
+## 📄 مجوز
+
+منتشرشده تحت مجوز **MIT** — استفاده، ویرایش و انتشار مجدد آزاد است.
+
+</div>
