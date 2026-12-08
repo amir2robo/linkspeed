@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "LinkSpeed - Direct Download Speed Test",
+  "version": "1.0.0",
+  "description": "Fast, lightweight, bilingual (FA/EN) internet download speed test using direct download links and remote GitHub server configs.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkSpeed - Internet Speed Test",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

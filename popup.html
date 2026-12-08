@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkSpeed</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div class="brand-text">
+          <h1 data-i18n="appTitle">لینک‌اسپید</h1>
+          <span data-i18n="appSubtitle">تست سرعت با لینک دانلود</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnLangToggle" class="pill-btn" title="Switch Language">EN</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="test" data-i18n="tabTest">تست سرعت</button>
+      <button class="tab-btn" data-tab="history" data-i18n="tabHistory">تاریخچه</button>
+      <button class="tab-btn" data-tab="settings" data-i18n="tabSettings">تنظیمات</button>
+    </nav>
+
+    <!-- Main Views -->
+    <main class="content">
+      <!-- TEST TAB -->
+      <section id="view-test" class="view active">
+        <!-- Server Selector -->
+        <div class="card server-card">
+          <div class="row-between">
+            <label for="serverSelect" class="field-label" data-i18n="serverLabel">انتخاب سرور تست</label>
+            <div class="inline-controls">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="useCustomUrl" />
+                <span data-i18n="customUrlToggle">لینک دانلود دلخواه</span>
+              </label>
+              <button id="btnQuickSync" class="icon-btn" title="Sync">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <select id="serverSelect" class="input-control"></select>
+          <input
+            type="url"
+            id="customUrlInput"
+            class="input-control hidden"
+            dir="ltr"
+            data-i18n-placeholder="customUrlPlaceholder"
+            placeholder="https://example.com/100mb.bin"
+          />
+        </div>
+
+        <!-- Speed Display + Gauge -->
+        <div class="card speed-card">
+          <div class="status-row">
+            <span id="statusDot" class="status-dot idle"></span>
+            <span id="statusText" class="status-text" data-i18n="statusReady">آماده برای تست</span>
+          </div>
+
+          <div class="speed-hero" dir="ltr">
+            <div class="speed-main">
+              <span id="liveMbps" class="speed-number">0.00</span>
+              <span class="speed-unit">Mbps</span>
+            </div>
+            <div class="speed-sub">
+              <span id="liveMBs">0.00</span> MB/s
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <!-- Real-Time Sparkline Chart -->
+          <div class="chart-wrap">
+            <div class="chart-header">
+              <span data-i18n="chartTitle">نمودار لحظه‌ای سرعت (Mbps)</span>
+              <span id="chartMaxLabel" dir="ltr">—</span>
+            </div>
+            <canvas id="speedCanvas" width="356" height="72"></canvas>
+          </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label" data-i18n="metricAvg">میانگین سرعت</span>
+            <span class="metric-val" dir="ltr"><strong id="valAvg">0.00</strong> <small>Mbps</small></span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label" data-i18n="metricPeak">حداکثر سرعت</span>
+            <span class="metric-val" dir="ltr"><strong id="valPeak">0.00</strong> <small>Mbps</small></span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label" data-i18n="metricTtfb">تأخیر (TTFB)</span>
+            <span class="metric-val" dir="ltr"><strong id="valTtfb">—</strong> <small>ms</small></span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label" data-i18n="metricDownloaded">حجم دانلود شده</span>
+            <span class="metric-val" dir="ltr"><strong id="valDownloaded">0.0</strong> <small id="valMaxSize">/ 50 MB</small></span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label" data-i18n="metricElapsed">زمان سپری‌شده</span>
+            <span class="metric-val" dir="ltr"><strong id="valElapsed">0.0</strong> <small id="valMaxDur">/ 15 s</small></span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label" data-i18n="metricLimits">سقف تست</span>
+            <span class="metric-val" dir="ltr"><strong id="valLimitSummary">15s · 50MB</strong></span>
+          </div>
+        </div>
+
+        <!-- Error / Info Banner -->
+        <div id="testBanner" class="banner hidden"></div>
+
+        <!-- Primary Action Button -->
+        <button id="btnStartStop" class="primary-btn">
+          <span id="btnStartStopText" data-i18n="startTest">شروع تست سرعت</span>
+        </button>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section id="view-history" class="view">
+        <div class="row-between mb-10">
+          <span class="section-title" data-i18n="tabHistory">تاریخچه</span>
+          <button id="btnClearHistory" class="ghost-btn danger" data-i18n="clearHistory">پاک کردن تاریخچه</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="view-settings" class="view">
+        <div class="card settings-card">
+          <!-- Language -->
+          <div class="setting-group">
+            <label class="field-label" data-i18n="settingsLang">زبان رابط کاربری</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn" data-lang-choice="fa">فارسی</button>
+              <button type="button" class="seg-btn" data-lang-choice="en">English</button>
+            </div>
+          </div>
+
+          <!-- Duration -->
+          <div class="setting-group">
+            <label for="inputDuration" class="field-label" data-i18n="settingsDuration">حداکثر زمان تست (ثانیه)</label>
+            <div class="preset-row">
+              <button type="button" class="preset-chip" data-dur="5">5s</button>
+              <button type="button" class="preset-chip" data-dur="10">10s</button>
+              <button type="button" class="preset-chip" data-dur="15">15s</button>
+              <button type="button" class="preset-chip" data-dur="30">30s</button>
+              <input type="number" id="inputDuration" class="input-control compact" min="3" max="120" step="1" dir="ltr" />
+            </div>
+            <p class="field-hint" data-i18n="settingsDurationHint">پس از رسیدن به این زمان، دانلود متوقف می‌شود.</p>
+          </div>
+
+          <!-- Max Download Size -->
+          <div class="setting-group">
+            <label for="inputMaxSize" class="field-label" data-i18n="settingsMaxSize">حداکثر حجم دانلود (مگابایت)</label>
+            <div class="preset-row">
+              <button type="button" class="preset-chip" data-size="10">10MB</button>
+              <button type="button" class="preset-chip" data-size="25">25MB</button>
+              <button type="button" class="preset-chip" data-size="50">50MB</button>
+              <button type="button" class="preset-chip" data-size="100">100MB</button>
+              <input type="number" id="inputMaxSize" class="input-control compact" min="1" max="500" step="1" dir="ltr" />
+            </div>
+            <p class="field-hint" data-i18n="settingsMaxSizeHint">برای جلوگیری از مصرف اضافی حجم اینترنت.</p>
+          </div>
+
+          <!-- GitHub Config URL -->
+          <div class="setting-group">
+            <label for="inputConfigUrl" class="field-label" data-i18n="settingsConfigUrl">آدرس فایل servers.json در گیت‌هاب</label>
+            <input
+              type="url"
+              id="inputConfigUrl"
+              class="input-control"
+              dir="ltr"
+              placeholder="https://raw.githubusercontent.com/USERNAME/REPO/main/servers.json"
+            />
+            <p class="field-hint" data-i18n="settingsConfigHint">لینک Raw فایل servers.json در مخزن GitHub شما</p>
+
+            <div class="sync-meta">
+              <span data-i18n="lastSyncLabel">آخرین بروزرسانی لیست:</span>
+              <span id="lastSyncValue" dir="ltr">—</span>
+            </div>
+
+            <button type="button" id="btnSyncServers" class="secondary-btn" data-i18n="btnSync">
+              دریافت و بروزرسانی سرورها
+            </button>
+          </div>
+
+          <div id="settingsBanner" class="banner hidden"></div>
+
+          <div class="settings-footer">
+            <button type="button" id="btnSaveSettings" class="primary-btn small" data-i18n="btnSave">ذخیره تنظیمات</button>
+            <button type="button" id="btnResetSettings" class="ghost-btn" data-i18n="btnReset">بازگردانی پیش‌فرض</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

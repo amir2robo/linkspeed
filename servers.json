@@ -1,0 +1,102 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-08",
+  "servers": [
+    {
+      "id": "ir-soft98",
+      "name": "Iran - Soft98.ir (100 MB)",
+      "name_fa": "ایران - سافت۹۸ (۱۰۰ مگابایت)",
+      "region": "iran",
+      "url": "https://dl2.soft98.ir/soft/n/NET.Framework.4.x86-x64.rar",
+      "file_size_mb": 100
+    },
+    {
+      "id": "ir-arvan-ubuntu",
+      "name": "Iran - ArvanCloud Mirror (Ubuntu Release)",
+      "name_fa": "ایران - میرور آروان‌کلود",
+      "region": "iran",
+      "url": "https://mirror.arvancloud.ir/ubuntu-releases/24.04/ubuntu-24.04-netboot-amd64.tar.gz",
+      "file_size_mb": 100
+    },
+    {
+      "id": "cloudflare-anycast-100",
+      "name": "Cloudflare (Global Anycast - 100 MB)",
+      "name_fa": "کلودفلر (جهانی انی‌کست - ۱۰۰ مگابایت)",
+      "region": "global",
+      "url": "https://speed.cloudflare.com/__down?bytes=100000000",
+      "file_size_mb": 100
+    },
+    {
+      "id": "cloudflare-anycast-50",
+      "name": "Cloudflare (Global Anycast - 50 MB)",
+      "name_fa": "کلودفلر (جهانی انی‌کست - ۵۰ مگابایت)",
+      "region": "global",
+      "url": "https://speed.cloudflare.com/__down?bytes=50000000",
+      "file_size_mb": 50
+    },
+    {
+      "id": "hetzner-de-fsn1",
+      "name": "Hetzner (Germany - Falkenstein)",
+      "name_fa": "هتزنر (آلمان - فالکنشتاین)",
+      "region": "global",
+      "url": "https://fsn1-speed.hetzner.com/100MB.bin",
+      "file_size_mb": 100
+    },
+    {
+      "id": "hetzner-de-nbg1",
+      "name": "Hetzner (Germany - Nuremberg)",
+      "name_fa": "هتزنر (آلمان - نورنبرگ)",
+      "region": "global",
+      "url": "https://nbg1-speed.hetzner.com/100MB.bin",
+      "file_size_mb": 100
+    },
+    {
+      "id": "ovh-fr-rbx",
+      "name": "OVH (France - Gravelines)",
+      "name_fa": "او‌وی‌اچ (فرانسه)",
+      "region": "global",
+      "url": "https://proof.ovh.net/files/100Mb.dat",
+      "file_size_mb": 100
+    },
+    {
+      "id": "tele2-eu",
+      "name": "Tele2 (Europe - 100 MB)",
+      "name_fa": "تله۲ (اروپا - ۱۰۰ مگابایت)",
+      "region": "global",
+      "url": "https://speedtest.tele2.net/100MB.zip",
+      "file_size_mb": 100
+    },
+    {
+      "id": "cachefly-global",
+      "name": "CacheFly (Global CDN)",
+      "name_fa": "کش‌فلای (شبکه جهانی CDN)",
+      "region": "global",
+      "url": "https://cachefly.cachefly.net/100mb.test",
+      "file_size_mb": 100
+    },
+    {
+      "id": "data102-us",
+      "name": "Data102 (USA)",
+      "name_fa": "دیتا۱۰۲ (آمریکا)",
+      "region": "global",
+      "url": "https://speed.data102.com/100mb.bin",
+      "file_size_mb": 100
+    },
+    {
+      "id": "truefilesize-cdn",
+      "name": "TrueFileSize (Global CDN)",
+      "name_fa": "تروفایل‌سایز (CDN جهانی)",
+      "region": "global",
+      "url": "https://cdn.truefilesize.com/test/test-100mb.bin",
+      "file_size_mb": 100
+    },
+    {
+      "id": "hetzner-us-ash",
+      "name": "Hetzner (USA - Ashburn)",
+      "name_fa": "هتزنر (آمریکا - اشبرن)",
+      "region": "global",
+      "url": "https://ash-speed.hetzner.com/100MB.bin",
+      "file_size_mb": 100
+    }
+  ]
+}
