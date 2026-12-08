@@ -31,7 +31,7 @@
 
 1. این مخزن را کلون یا دانلود کنید:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/linkspeed.git
+   git clone https://github.com/amir2robo/linkspeed.git
    ```
 2. در مرورگر کروم وارد آدرس زیر شوید:
    ```text

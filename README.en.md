@@ -33,7 +33,7 @@
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/linkspeed.git
+   git clone https://github.com/amir2robo/linkspeed.git
    ```
 2. Open Chrome (or Edge / Brave) and navigate to:
    ```text
